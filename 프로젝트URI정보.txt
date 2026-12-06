@@ -1,0 +1,47 @@
+[FitDiary-WEB-MVC] 요청 URI 정보
+(주소 앞에 http://localhost:8080/FitDiary-WEB-MVC 가 붙는다)
+
+기능					요구사항ID		URI							Controller								JSP(VIEW)
+--------------------------------------------------------------------------------------------------------------------------------------------------
+메인					-				/							-										/index.jsp
+로그인폼				User-002		/login.do					LoginController							/member/loginForm.jsp
+로그인수행				User-002		/loginProcess.do			LoginProcessController					회원 : /diary/calendar.do
+																										관리자 : /admin/memberList.do
+																										실패 : /login.do  (/common/message.jsp)
+로그아웃				User-003		/logout.do					LogoutController						/member/logout.jsp
+회원가입폼				User-001		/joinForm.do				JoinFormController						/member/joinForm.jsp
+회원가입				User-001		/join.do					JoinController							/common/message.jsp -> /login.do
+회원 상세정보			User-004		/member/detail.do			MemberDetailController					/member/detail.jsp
+회원정보 수정폼			User-005		/member/editForm.do			MemberEditFormController				/member/editForm.jsp
+회원정보 수정			User-005		/member/edit.do				MemberEditController					/common/message.jsp -> /member/detail.do
+회원탈퇴폼				User-006		/member/withdrawForm.do		MemberWithdrawFormController			/member/withdrawForm.jsp
+회원탈퇴				User-006		/member/withdraw.do			MemberWithdrawController				/common/message.jsp -> /login.do
+
+회원목록/검색(관리자)	User-007,008	/admin/memberList.do		AdminMemberListController				/admin/memberList.jsp
+회원탈퇴처리(관리자)	User-006		/admin/withdraw.do			AdminWithdrawController					/common/message.jsp -> /admin/memberList.do
+
+월별 캘린더				Cal-001			/diary/calendar.do			CalendarController						/diary/calendar.jsp
+일별 기록				Cal-002			/diary/daily.do				DailyController							/diary/daily.jsp
+
+운동 등록폼				Workout-001		/workout/writeForm.do		WorkoutWriteFormController				/workout/writeForm.jsp
+운동 등록				Workout-001		/workout/write.do			WorkoutWriteController					/common/message.jsp -> /diary/daily.do
+운동 수정폼				Workout-002		/workout/editForm.do		WorkoutEditFormController				/workout/editForm.jsp
+운동 수정				Workout-002		/workout/edit.do			WorkoutEditController					/common/message.jsp -> /diary/daily.do
+운동 삭제				Workout-003		/workout/delete.do			WorkoutDeleteController					/common/message.jsp -> /diary/daily.do
+운동 종목 검색			Workout-004		/workout/search.do			WorkoutSearchController					/workout/search.jsp
+
+식단 등록폼				Diet-001		/diet/writeForm.do			DietWriteFormController					/diet/writeForm.jsp
+식단 등록				Diet-001		/diet/write.do				DietWriteController						/common/message.jsp -> /diary/daily.do
+식단 수정폼				Diet-002		/diet/editForm.do			DietEditFormController					/diet/editForm.jsp
+식단 수정				Diet-002		/diet/edit.do				DietEditController						/common/message.jsp -> /diary/daily.do
+식단 삭제				Diet-003		/diet/delete.do				DietDeleteController					/common/message.jsp -> /diary/daily.do
+(칼로리 집계)			Diet-004		/diary/daily.do 에서 함께 처리 (DietServiceImpl.makeMealList)
+
+눈바디 목록				Body-002		/body/list.do				BodyListController						/body/list.jsp
+눈바디 상세				Body-002		/body/detail.do				BodyDetailController					/body/detail.jsp
+눈바디 등록폼			Body-001		/body/writeForm.do			BodyWriteFormController					/body/writeForm.jsp
+눈바디 등록				Body-001		/body/write.do				BodyWriteController						/common/message.jsp -> /body/list.do
+눈바디 수정폼			Body-003		/body/editForm.do			BodyEditFormController					/body/editForm.jsp
+눈바디 수정				Body-003		/body/edit.do				BodyEditController						/common/message.jsp -> /body/detail.do
+눈바디 삭제				Body-004		/body/delete.do				BodyDeleteController					/common/message.jsp -> /body/list.do
+눈바디 비교				Body-005		/body/compare.do			BodyCompareController					/body/compare.jsp
