@@ -1,0 +1,9 @@
+# Eclipse 빌드 결과
+build/
+bin/
+.metadata/
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
