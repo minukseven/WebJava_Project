@@ -7,6 +7,7 @@ import kr.ac.kopo.diet.service.DietServiceImpl;
 import kr.ac.kopo.diet.vo.DietVO;
 import kr.ac.kopo.member.vo.MemberVO;
 import kr.ac.kopo.util.DateUtil;
+import kr.ac.kopo.util.FileUploadUtil;
 import kr.ac.kopo.util.LoginUtil;
 import kr.ac.kopo.util.MessageUtil;
 import kr.ac.kopo.util.ValidationUtil;
@@ -22,12 +23,11 @@ public class DietWriteController implements Controller {
 		}
 		MemberVO loginVO = LoginUtil.getLoginMember(request);
 		
-		// date=2026-12-06&mealType=아침&foodName=계란&calorie=150&imageName=egg.png
+		// date=2026-12-06&mealType=아침&foodName=계란&calorie=150 + 사진 파일(imageFile)
 		String date = request.getParameter("date");
 		String mealType = request.getParameter("mealType");
 		String foodName = request.getParameter("foodName");
 		String calorie = request.getParameter("calorie");
-		String imageName = request.getParameter("imageName");
 		
 		// 입력값 검사
 		if(!DateUtil.isValidDate(date)) {
@@ -47,14 +47,12 @@ public class DietWriteController implements Controller {
 			return MessageUtil.back(request, "칼로리는 0 이상의 정수(kcal)로 입력해 주세요.");
 		}
 		
-		// 식단 사진은 선택 항목 : 입력했다면 형식 확인
-		if(ValidationUtil.isEmpty(imageName)) {
-			imageName = null;
-		} else {
-			imageName = imageName.trim();
-			if(!ValidationUtil.isImageName(imageName)) {
-				return MessageUtil.back(request, "사진 파일명은 jpg, jpeg, png 파일의 이름만 입력할 수 있습니다.");
-			}
+		// 식단 사진은 선택 항목 : 파일을 골랐으면 images 폴더에 저장 (안 골랐으면 null)
+		String imageName = null;
+		try {
+			imageName = FileUploadUtil.saveImage(request, "imageFile", loginVO.getId());
+		} catch(IllegalArgumentException e) {
+			return MessageUtil.back(request, e.getMessage());
 		}
 		
 		// DietVO 저장

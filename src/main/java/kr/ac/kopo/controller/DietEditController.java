@@ -6,6 +6,7 @@ import kr.ac.kopo.diet.service.DietService;
 import kr.ac.kopo.diet.service.DietServiceImpl;
 import kr.ac.kopo.diet.vo.DietVO;
 import kr.ac.kopo.member.vo.MemberVO;
+import kr.ac.kopo.util.FileUploadUtil;
 import kr.ac.kopo.util.LoginUtil;
 import kr.ac.kopo.util.MessageUtil;
 import kr.ac.kopo.util.ValidationUtil;
@@ -25,7 +26,7 @@ public class DietEditController implements Controller {
 		String mealType = request.getParameter("mealType");
 		String foodName = request.getParameter("foodName");
 		String calorie = request.getParameter("calorie");
-		String imageName = request.getParameter("imageName");
+		String deleteImage = request.getParameter("deleteImage");
 		
 		DietService dietService = new DietServiceImpl();
 		
@@ -52,14 +53,18 @@ public class DietEditController implements Controller {
 			return MessageUtil.back(request, "칼로리는 0 이상의 정수(kcal)로 입력해 주세요.");
 		}
 		
-		// 사진 칸을 비우면 사진 삭제 (화면에는 기본 이미지가 표시된다)
-		if(ValidationUtil.isEmpty(imageName)) {
+		// 사진 : 새 파일을 고르면 교체, '사진 삭제'에 체크하면 삭제(기본 이미지 표시), 아무것도 안 하면 그대로
+		String imageName = saved.getImageName();
+		String newImage = null;
+		try {
+			newImage = FileUploadUtil.saveImage(request, "imageFile", loginVO.getId());
+		} catch(IllegalArgumentException e) {
+			return MessageUtil.back(request, e.getMessage());
+		}
+		if(newImage != null) {
+			imageName = newImage;
+		} else if("Y".equals(deleteImage)) {
 			imageName = null;
-		} else {
-			imageName = imageName.trim();
-			if(!ValidationUtil.isImageName(imageName)) {
-				return MessageUtil.back(request, "사진 파일명은 jpg, jpeg, png 파일의 이름만 입력할 수 있습니다.");
-			}
 		}
 		
 		// 3. 수정 (날짜는 바꾸지 않는다)

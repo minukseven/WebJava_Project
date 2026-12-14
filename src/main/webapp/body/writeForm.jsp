@@ -11,7 +11,7 @@
 	<%@ include file="/common/menu.jsp" %>
 	<div class="container">
 		<h2>눈바디 등록</h2>
-		<form action="${ pageContext.request.contextPath }/body/write.do" method="post">
+		<form action="${ pageContext.request.contextPath }/body/write.do" method="post" enctype="multipart/form-data">
 			<table class="form-table">
 				<tr>
 					<th>날짜 *</th>
@@ -23,8 +23,8 @@
 				<tr>
 					<th>이미지 *</th>
 					<td>
-						<input type="text" name="imageName" maxlength="90" placeholder="예: body_sample1.png">
-						<span class="hint">images 폴더에 있는 jpg, png 파일명을 적습니다.</span>
+						<input type="file" name="imageFile" accept=".jpg,.jpeg,.png">
+						<span class="hint">jpg, png 파일(5MB 이하)을 고릅니다.</span>
 					</td>
 				</tr>
 				<tr>

@@ -11,7 +11,7 @@
 	<%@ include file="/common/menu.jsp" %>
 	<div class="container">
 		<h2>식단 등록</h2>
-		<form action="${ pageContext.request.contextPath }/diet/write.do" method="post">
+		<form action="${ pageContext.request.contextPath }/diet/write.do" method="post" enctype="multipart/form-data">
 			<table class="form-table">
 				<tr>
 					<th>날짜 *</th>
@@ -39,8 +39,8 @@
 				<tr>
 					<th>식단 사진</th>
 					<td>
-						<input type="text" name="imageName" maxlength="90" placeholder="예: salad.png">
-						<span class="hint">선택 입력. images 폴더에 있는 jpg, png 파일명을 적습니다. 비우면 기본 이미지가 표시됩니다.</span>
+						<input type="file" name="imageFile" accept=".jpg,.jpeg,.png">
+						<span class="hint">선택 입력. jpg, png 파일(5MB 이하)을 고릅니다. 안 고르면 기본 이미지가 표시됩니다.</span>
 					</td>
 				</tr>
 			</table>

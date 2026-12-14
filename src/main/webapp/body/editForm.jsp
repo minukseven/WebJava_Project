@@ -12,7 +12,7 @@
 	<%@ include file="/common/menu.jsp" %>
 	<div class="container">
 		<h2>눈바디 수정</h2>
-		<form action="${ pageContext.request.contextPath }/body/edit.do" method="post">
+		<form action="${ pageContext.request.contextPath }/body/edit.do" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="no" value="${ body.no }">
 			<table class="form-table">
 				<tr>
@@ -22,8 +22,9 @@
 				<tr>
 					<th>이미지 *</th>
 					<td>
-						<input type="text" name="imageName" maxlength="90" value="<c:out value='${ body.imageName }' />">
-						<span class="hint">이미지는 필수 항목이라 비울 수 없습니다. 다른 파일명으로 바꾸면 교체됩니다.</span>
+						<img class="thumb" src="${ pageContext.request.contextPath }/images/<c:out value='${ body.imageName }' />" alt="현재 사진"><br>
+						<input type="file" name="imageFile" accept=".jpg,.jpeg,.png">
+						<span class="hint">새 파일을 고르면 사진이 바뀝니다. 안 고르면 지금 사진이 그대로 유지됩니다.</span>
 					</td>
 				</tr>
 				<tr>

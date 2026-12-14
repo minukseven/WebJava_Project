@@ -12,7 +12,7 @@
 	<%@ include file="/common/menu.jsp" %>
 	<div class="container">
 		<h2>식단 수정</h2>
-		<form action="${ pageContext.request.contextPath }/diet/edit.do" method="post">
+		<form action="${ pageContext.request.contextPath }/diet/edit.do" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="no" value="${ diet.no }">
 			<table class="form-table">
 				<tr>
@@ -41,8 +41,12 @@
 				<tr>
 					<th>식단 사진</th>
 					<td>
-						<input type="text" name="imageName" maxlength="90" value="<c:out value='${ diet.imageName }' />">
-						<span class="hint">다른 파일명으로 바꾸면 사진이 교체되고, 비우면 사진이 삭제됩니다. 그대로 두면 유지됩니다.</span>
+						<c:if test="${ not empty diet.imageName }">
+							<img class="thumb" src="${ pageContext.request.contextPath }/images/<c:out value='${ diet.imageName }' />" alt="현재 사진"><br>
+							<label><input type="checkbox" name="deleteImage" value="Y"> 사진 삭제</label><br>
+						</c:if>
+						<input type="file" name="imageFile" accept=".jpg,.jpeg,.png">
+						<span class="hint">새 파일을 고르면 사진이 바뀝니다. 안 고르면 지금 사진이 그대로 유지됩니다.</span>
 					</td>
 				</tr>
 			</table>

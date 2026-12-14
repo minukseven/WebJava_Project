@@ -7,6 +7,7 @@ import kr.ac.kopo.body.service.BodyServiceImpl;
 import kr.ac.kopo.body.vo.BodyVO;
 import kr.ac.kopo.member.vo.MemberVO;
 import kr.ac.kopo.util.DateUtil;
+import kr.ac.kopo.util.FileUploadUtil;
 import kr.ac.kopo.util.LoginUtil;
 import kr.ac.kopo.util.MessageUtil;
 import kr.ac.kopo.util.ValidationUtil;
@@ -22,22 +23,14 @@ public class BodyWriteController implements Controller {
 		}
 		MemberVO loginVO = LoginUtil.getLoginMember(request);
 		
-		// date=2026-12-06&imageName=body1.png&weight=70.5&memo=...
+		// date=2026-12-06&weight=70.5&memo=... + 사진 파일(imageFile)
 		String date = request.getParameter("date");
-		String imageName = request.getParameter("imageName");
 		String weight = request.getParameter("weight");
 		String memo = request.getParameter("memo");
 		
-		// 1. 필수 항목 (날짜, 이미지)
+		// 1. 필수 항목 (날짜)
 		if(!DateUtil.isValidDate(date)) {
 			return MessageUtil.back(request, "날짜를 올바르게 입력해 주세요.");
-		}
-		if(ValidationUtil.isEmpty(imageName)) {
-			return MessageUtil.back(request, "눈바디 이미지 파일명을 입력해 주세요.");
-		}
-		imageName = imageName.trim();
-		if(!ValidationUtil.isImageName(imageName)) {
-			return MessageUtil.back(request, "이미지 파일명은 jpg, jpeg, png 파일의 이름만 입력할 수 있습니다.");
 		}
 		
 		// 2. 선택 항목 (체중, 메모) : 체중은 입력한 경우에만 검사, 미입력이면 0 으로 저장
@@ -61,7 +54,24 @@ public class BodyWriteController implements Controller {
 			memo = memo.trim();
 		}
 		
-		// 3. BodyVO 저장
+		// 3. 하루에 한 건만 등록할 수 있다 : 사진을 저장하기 전에 먼저 확인
+		BodyService bodyService = new BodyServiceImpl();
+		if(bodyService.getBodyByDate(loginVO.getId(), date) != null) {
+			return MessageUtil.back(request, "이미 해당 날짜에 등록된 눈바디 기록이 있습니다.");
+		}
+		
+		// 4. 사진은 필수 항목 : images 폴더에 저장
+		String imageName = null;
+		try {
+			imageName = FileUploadUtil.saveImage(request, "imageFile", loginVO.getId());
+		} catch(IllegalArgumentException e) {
+			return MessageUtil.back(request, e.getMessage());
+		}
+		if(imageName == null) {
+			return MessageUtil.back(request, "눈바디 사진을 선택해 주세요.");
+		}
+		
+		// 5. BodyVO 저장
 		BodyVO body = new BodyVO();
 		body.setMemberId(loginVO.getId());
 		body.setBodyDate(date);
@@ -69,8 +79,7 @@ public class BodyWriteController implements Controller {
 		body.setMemo(memo);
 		body.setImageName(imageName);
 		
-		// 4. Service 호출 : 하루에 한 건만 등록할 수 있다
-		BodyService bodyService = new BodyServiceImpl();
+		// 6. Service 호출 : Service 와 DB 제약에서 하루 한 건을 한 번 더 확인
 		boolean saved = bodyService.addBody(body);
 		
 		if(!saved) {

@@ -6,6 +6,7 @@ import kr.ac.kopo.body.service.BodyService;
 import kr.ac.kopo.body.service.BodyServiceImpl;
 import kr.ac.kopo.body.vo.BodyVO;
 import kr.ac.kopo.member.vo.MemberVO;
+import kr.ac.kopo.util.FileUploadUtil;
 import kr.ac.kopo.util.LoginUtil;
 import kr.ac.kopo.util.MessageUtil;
 import kr.ac.kopo.util.ValidationUtil;
@@ -22,7 +23,6 @@ public class BodyEditController implements Controller {
 		MemberVO loginVO = LoginUtil.getLoginMember(request);
 		
 		int no = ValidationUtil.parseInt(request.getParameter("no"), 0);
-		String imageName = request.getParameter("imageName");
 		String weight = request.getParameter("weight");
 		String memo = request.getParameter("memo");
 		
@@ -34,13 +34,16 @@ public class BodyEditController implements Controller {
 			return MessageUtil.go(request, "존재하지 않거나 접근할 수 없는 눈바디 기록입니다.", "/body/list.do");
 		}
 		
-		// 2. 이미지는 필수 항목이라 비울 수 없다 (등록한 날짜는 바꾸지 않는다)
-		if(ValidationUtil.isEmpty(imageName)) {
-			return MessageUtil.back(request, "눈바디 이미지는 삭제할 수 없습니다. 다른 파일명으로 바꿔 주세요.");
+		// 2. 사진 : 새 파일을 고르면 교체, 안 고르면 기존 사진 유지 (눈바디 사진은 필수라 삭제는 없음)
+		String imageName = saved.getImageName();
+		String newImage = null;
+		try {
+			newImage = FileUploadUtil.saveImage(request, "imageFile", loginVO.getId());
+		} catch(IllegalArgumentException e) {
+			return MessageUtil.back(request, e.getMessage());
 		}
-		imageName = imageName.trim();
-		if(!ValidationUtil.isImageName(imageName)) {
-			return MessageUtil.back(request, "이미지 파일명은 jpg, jpeg, png 파일의 이름만 입력할 수 있습니다.");
+		if(newImage != null) {
+			imageName = newImage;
 		}
 		
 		// 3. 체중을 비우면 미입력(0)으로 저장
