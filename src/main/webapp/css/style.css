@@ -1,103 +1,350 @@
+/* =========================================================
+   FitDiary 화면 스타일
+   - 연초록 계열 색상, 둥근 모서리, 카드형 화면
+   - JSP 구조와 class 이름은 그대로 두고 이 파일만 바꿔서 디자인 변경
+   ========================================================= */
+
+:root {
+	--green: #2f9e5b;        /* 기본 색 (버튼, 강조) */
+	--green-dark: #23804a;   /* 버튼 마우스 올렸을 때 */
+	--mint: #e8f5ec;         /* 연초록 배경 */
+	--mint-line: #cfe8d7;    /* 연초록 테두리 */
+	--bg: #f5f8f5;           /* 전체 배경 */
+	--line: #e3eae4;         /* 일반 테두리 */
+	--text: #1f2a24;         /* 본문 글자 */
+	--sub: #6b7a70;          /* 보조 글자 */
+	--white: #ffffff;
+}
+
 * { box-sizing: border-box; }
 
 body {
 	margin: 0;
-	font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+	font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
 	font-size: 15px;
-	background: #f4f7fc;
-	color: #1f2a44;
+	line-height: 1.6;
+	background: var(--bg);
+	color: var(--text);
 }
 
-/* 상단 메뉴 */
+a { color: var(--green-dark); }
+
+/* ---------------- 상단 메뉴 ---------------- */
 .menu {
-	background: #1e40af;
-	padding: 12px 24px;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: var(--white);
+	border-bottom: 1px solid var(--line);
+	padding: 12px 32px;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 18px;
+	gap: 6px;
 	align-items: center;
+	box-shadow: 0 1px 8px rgba(31, 42, 36, 0.04);
 }
-.menu a { color: #dbeafe; text-decoration: none; }
-.menu a:hover { color: #ffffff; }
-.menu .logo { color: #ffffff; font-weight: bold; font-size: 18px; margin-right: 10px; }
-.menu .who { margin-left: auto; color: #bfdbfe; font-size: 14px; }
+.menu a {
+	color: #4b5a50;
+	text-decoration: none;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 14px;
+	transition: background 0.15s, color 0.15s;
+}
+.menu a:hover { background: var(--mint); color: var(--green-dark); }
+.menu .logo {
+	color: var(--green);
+	font-weight: 800;
+	font-size: 20px;
+	letter-spacing: -0.5px;
+	margin-right: 14px;
+	padding-left: 0;
+}
+.menu .logo::before {
+	content: "";
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: var(--green);
+	box-shadow: 0 0 0 4px var(--mint);
+	vertical-align: 2px;
+}
+.menu .logo:hover { background: none; }
+.menu .who {
+	margin-left: auto;
+	color: var(--sub);
+	font-size: 13px;
+	background: var(--mint);
+	padding: 5px 12px;
+	border-radius: 999px;
+}
 
-.container { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+/* ---------------- 본문 ---------------- */
+.container {
+	max-width: 1000px;
+	margin: 32px auto 60px;
+	padding: 0 20px;
+}
 
-h2 { color: #1e3a8a; border-bottom: 2px solid #1e40af; padding-bottom: 8px; }
-h3 { color: #1e3a8a; margin-top: 28px; }
+h2 {
+	font-size: 24px;
+	color: var(--text);
+	letter-spacing: -0.5px;
+	margin: 0 0 20px;
+	padding-left: 14px;
+	border-left: 5px solid var(--green);
+	line-height: 1.3;
+}
+h3 {
+	font-size: 18px;
+	color: var(--green-dark);
+	margin: 32px 0 12px;
+}
+p { margin: 8px 0; }
 
-/* 표 */
-table { border-collapse: collapse; width: 100%; background: #ffffff; }
-th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
-th { background: #dbeafe; color: #1e3a8a; }
+/* ---------------- 표 ---------------- */
+table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	overflow: hidden;
+}
+th, td {
+	padding: 11px 14px;
+	text-align: left;
+	border-bottom: 1px solid var(--line);
+}
+tr:last-child td, tr:last-child th { border-bottom: none; }
+th {
+	background: var(--mint);
+	color: var(--green-dark);
+	font-weight: 600;
+	font-size: 14px;
+}
+tr:hover td { background: #fafcfa; }
 .form-table th { width: 22%; }
+.form-table td { background: var(--white); }
 .center { text-align: center; }
 
+/* ---------------- 입력 칸 ---------------- */
 input[type=text], input[type=password], input[type=number], input[type=date], select, textarea {
-	padding: 6px 8px;
-	border: 1px solid #94a3b8;
-	border-radius: 4px;
+	padding: 9px 12px;
+	border: 1px solid #d3ddd6;
+	border-radius: 10px;
 	font-size: 14px;
+	font-family: inherit;
+	background: var(--white);
+	color: var(--text);
+	transition: border-color 0.15s, box-shadow 0.15s;
 }
-input[type=text], input[type=password] { width: 260px; }
-textarea { width: 100%; }
-.hint { color: #64748b; font-size: 13px; }
+input:focus, select:focus, textarea:focus {
+	outline: none;
+	border-color: var(--green);
+	box-shadow: 0 0 0 3px rgba(47, 158, 91, 0.15);
+}
+input[type=text], input[type=password] { width: 280px; max-width: 100%; }
+textarea { width: 100%; min-height: 90px; }
+.hint { color: var(--sub); font-size: 13px; }
 
-/* 버튼, 링크 버튼 */
+/* ---------------- 버튼 ---------------- */
 button, .btn {
 	display: inline-block;
-	padding: 7px 14px;
-	background: #2563eb;
-	color: #ffffff;
-	border: none;
-	border-radius: 4px;
+	padding: 9px 18px;
+	background: var(--green);
+	color: var(--white);
+	border: 1px solid var(--green);
+	border-radius: 10px;
 	font-size: 14px;
+	font-weight: 600;
+	font-family: inherit;
 	text-decoration: none;
 	cursor: pointer;
+	transition: background 0.15s, transform 0.1s;
 }
-button:hover, .btn:hover { background: #1d4ed8; }
-.btn.sub, button.sub { background: #e2e8f0; color: #1e3a8a; }
-.btn.sub:hover, button.sub:hover { background: #cbd5e1; }
-.btn.danger, button.danger { background: #64748b; }
-.btn.danger:hover, button.danger:hover { background: #475569; }
-.btn-area { margin-top: 18px; }
+button:hover, .btn:hover { background: var(--green-dark); border-color: var(--green-dark); }
+button:active, .btn:active { transform: translateY(1px); }
+
+/* 보조 버튼 (흰 바탕) */
+.btn.sub, button.sub {
+	background: var(--white);
+	color: var(--green-dark);
+	border: 1px solid var(--mint-line);
+}
+.btn.sub:hover, button.sub:hover { background: var(--mint); }
+
+/* 삭제 버튼 */
+.btn.danger, button.danger {
+	background: var(--white);
+	color: #c2410c;
+	border: 1px solid #f3d3c4;
+}
+.btn.danger:hover, button.danger:hover { background: #fff4ee; }
+
+.btn-area { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 form.inline { display: inline; }
 
-/* 안내 문구 */
-.none { color: #64748b; padding: 12px 0; }
-.error { color: #b91c1c; }
-.notice { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 4px; }
+/* ---------------- 안내 문구 ---------------- */
+.none {
+	color: var(--sub);
+	padding: 18px;
+	background: var(--white);
+	border: 1px dashed var(--mint-line);
+	border-radius: 12px;
+	text-align: center;
+}
+.error { color: #c2410c; }
+.notice {
+	background: var(--mint);
+	border: 1px solid var(--mint-line);
+	padding: 12px 16px;
+	border-radius: 12px;
+}
 
-/* 캘린더 */
-.cal-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-.cal-head .title { font-size: 20px; font-weight: bold; color: #1e3a8a; }
-.calendar th { text-align: center; }
-.calendar td { height: 96px; width: 14.28%; padding: 0; vertical-align: top; }
-.calendar td a { display: block; height: 100%; padding: 6px; color: inherit; text-decoration: none; }
-.calendar td a:hover { background: #eff6ff; }
-.calendar td.empty { background: #f1f5f9; }
-.calendar td.today { background: #dbeafe; outline: 2px solid #2563eb; outline-offset: -2px; }
-.calendar .num { font-weight: bold; display: block; margin-bottom: 4px; }
-.tag { display: inline-block; font-size: 11px; color: #ffffff; padding: 1px 6px; border-radius: 8px; margin: 1px 0; }
-.tag.workout { background: #2563eb; }
-.tag.diet { background: #0284c7; }
-.tag.body { background: #4f46e5; }
-.kcal { display: block; font-size: 12px; color: #0369a1; }
+/* ---------------- 캘린더 ---------------- */
+.cal-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+.cal-head .title {
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--text);
+	margin: 0 10px;
+	letter-spacing: -0.5px;
+}
+.calendar { table-layout: fixed; }
+.calendar th {
+	text-align: center;
+	font-size: 13px;
+	padding: 10px 0;
+}
+.calendar th:first-child { color: #d14343; }
+.calendar th:last-child { color: #2f6fd1; }
+.calendar td {
+	height: 108px;
+	padding: 0;
+	vertical-align: top;
+	border-right: 1px solid var(--line);
+}
+.calendar td:last-child { border-right: none; }
+.calendar tr:hover td { background: transparent; }
+.calendar td a {
+	display: block;
+	height: 100%;
+	padding: 8px;
+	color: inherit;
+	text-decoration: none;
+	transition: background 0.15s;
+}
+.calendar td a:hover { background: #f3faf5; }
+.calendar td.empty { background: #f8faf8; }
+.calendar td.today { background: var(--mint); }
+.calendar td.today .num {
+	background: var(--green);
+	color: var(--white);
+	border-radius: 50%;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	text-align: center;
+	display: inline-block;
+}
+.calendar .num {
+	font-weight: 700;
+	font-size: 14px;
+	display: block;
+	margin-bottom: 4px;
+}
+.calendar td:first-child .num { color: #d14343; }
+.calendar td:last-child .num { color: #2f6fd1; }
+.calendar td.today .num { color: var(--white); }
 
-/* 일별 기록 */
-.card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
-.card-head { display: flex; align-items: center; margin-bottom: 8px; }
-.card-head .actions { margin-left: auto; }
-.card-head .actions a { margin-left: 6px; }
-.meal-title { background: #dbeafe; color: #1e3a8a; padding: 6px 10px; border-radius: 4px; display: flex; }
+.tag {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 1px 8px;
+	border-radius: 999px;
+	margin: 2px 2px 2px 0;
+}
+.tag.workout { background: #dcf2e3; color: #1d7a44; }
+.tag.diet { background: #fff1d6; color: #a36100; }
+.tag.body { background: #e7e8fb; color: #4a4fb5; }
+.kcal { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+
+/* ---------------- 일별 기록 ---------------- */
+.card {
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 16px 18px;
+	margin-bottom: 14px;
+	box-shadow: 0 2px 10px rgba(31, 42, 36, 0.03);
+}
+.card-head { display: flex; align-items: center; margin-bottom: 10px; font-weight: 600; }
+.card-head .actions { margin-left: auto; display: flex; gap: 6px; }
+.card-head .actions .btn, .card-head .actions button { padding: 5px 12px; font-size: 13px; }
+
+.meal-title {
+	background: var(--mint);
+	color: var(--green-dark);
+	font-weight: 700;
+	padding: 8px 14px;
+	border-radius: 10px;
+	display: flex;
+}
 .meal-title .sum { margin-left: auto; }
-.food { display: flex; align-items: center; gap: 12px; padding: 8px 4px; border-bottom: 1px solid #e2e8f0; }
+
+.food {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 4px;
+	border-bottom: 1px solid var(--line);
+}
+.food:last-child { border-bottom: none; }
 .food .info { flex: 1; }
-.total { text-align: right; font-weight: bold; color: #1e3a8a; padding: 8px 4px; }
-.thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; }
-.photo { max-width: 100%; max-height: 360px; border-radius: 6px; border: 1px solid #cbd5e1; }
+.food .btn, .food button { padding: 5px 12px; font-size: 13px; }
+
+.total {
+	margin: 6px 0 14px;
+	padding: 14px 18px;
+	text-align: right;
+	font-size: 17px;
+	font-weight: 800;
+	color: var(--white);
+	background: var(--green);
+	border-radius: 12px;
+}
+
+.thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.photo { max-width: 100%; max-height: 380px; border-radius: 14px; border: 1px solid var(--line); }
+
+/* ---------------- 눈바디 비교 ---------------- */
 .compare { display: flex; gap: 20px; }
-.compare .side { flex: 1; text-align: center; }
-.compare .side img { width: 100%; max-height: 420px; object-fit: cover; }
-.diff { text-align: center; font-size: 18px; margin-top: 14px; color: #1e3a8a; }
+.compare .side {
+	flex: 1;
+	text-align: center;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 14px;
+}
+.compare .side img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 10px; }
+.diff {
+	text-align: center;
+	font-size: 18px;
+	font-weight: 700;
+	margin-top: 18px;
+	padding: 14px;
+	color: var(--green-dark);
+	background: var(--mint);
+	border-radius: 12px;
+}
